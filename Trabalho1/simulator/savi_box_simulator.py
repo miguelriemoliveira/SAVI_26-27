@@ -88,6 +88,27 @@ def box_transform(box):
     return make_transform(box["x"], box["y"], box.get("z", 0.0) + box["height"] / 2, np.radians(box.get("yaw_deg", 0.0)))
 
 
+def table_tilt(config):
+    """T_room_table: the table top can be tilted in the room ("tilt_deg": [about x, about y], in degrees).
+
+    The world frame of the scene is the table frame (origin at the center of the top, z perpendicular to it), so the
+    table and the boxes are drawn with this transform and the cameras stay level in the room.
+    """
+    rx, ry = np.radians(config["table"].get("tilt_deg", [0.0, 0.0]))
+    Rx = np.array([[1, 0, 0], [0, np.cos(rx), -np.sin(rx)], [0, np.sin(rx), np.cos(rx)]])
+    Ry = np.array([[np.cos(ry), 0, np.sin(ry)], [0, 1, 0], [-np.sin(ry), 0, np.cos(ry)]])
+    T = np.eye(4)
+    T[:3, :3] = Rx @ Ry
+    return T
+
+
+def leg_length(table):
+    """Legs long enough to reach the floor when the table is tilted (the extra length goes into the floor)."""
+    tilt = np.radians(np.abs(table.get("tilt_deg", [0.0, 0.0]))).sum()
+    extra = np.hypot(table["length"], table["width"]) / 2 * np.sin(tilt) + (0.02 if tilt > 0 else 0.0)
+    return table["height"] - table["thickness"] + extra
+
+
 def box_top_below(boxes, index):
     """Height of the top of the highest box under the center of box index, or 0 (the table) if there is none.
 
@@ -505,13 +526,14 @@ class Scene:
         # Table: top and four legs
         thickness = table["thickness"]
         self.textures["table"] = table_texture(rng)
-        self._add((table["length"], table["width"], thickness), make_transform(0, 0, -thickness / 2),
+        tilt = table_tilt(config)
+        self._add((table["length"], table["width"], thickness), tilt @ make_transform(0, 0, -thickness / 2),
                   texture=self.textures["table"], scale=0.002)
-        leg = table["height"] - thickness
+        leg = leg_length(table)
         for sx in (-1, 1):
             for sy in (-1, 1):
                 T = make_transform(sx * (table["length"] / 2 - 0.06), sy * (table["width"] / 2 - 0.06), -thickness - leg / 2)
-                self._add((0.05, 0.05, leg), T, color=(0.25, 0.22, 0.2))
+                self._add((0.05, 0.05, leg), tilt @ T, color=(0.25, 0.22, 0.2))
 
         # Furniture: it gives geometry and texture to registration
         self.furniture = room_parts(config)
@@ -522,7 +544,7 @@ class Scene:
         # Boxes, on the table or stacked on other boxes (z is the height of the base above the table top)
         self.boxes = []
         for box in config["boxes"]:
-            T = box_transform(box)
+            T = tilt @ box_transform(box)
             self._add((box["length"], box["width"], box["height"]), T, color=box["color"])
             self.boxes.append({"T_world_box": T, "x": box["x"], "y": box["y"], "z": box.get("z", 0.0),
                                "yaw_deg": box.get("yaw_deg", 0.0), "length": box["length"], "width": box["width"],
@@ -712,6 +734,7 @@ def write_scene(config, folder, with_noise=True, with_ground_truth=True):
                        "T_world_box": b["T_world_box"].tolist(), "T_camera0_box": (T0_inv @ b["T_world_box"]).tolist(),
                        "length": b["length"], "width": b["width"], "height": b["height"], "color": b["color"]}
                       for b in scene.boxes],
+            "T_world_table": table_tilt(config).tolist(),
             "photometry": photometry,
             "with_noise": with_noise,
         }
@@ -845,6 +868,9 @@ class Frontend:
         self._set_clipping_planes()
         self._update_list()
         self._update_controls()
+        # Same as Open config: the cameras listed in the configuration are shown from the start
+        self.poses = [pose_from_config(p) for p in self.config["cameras"].get("poses", [])]
+        self._draw_cameras()
 
     def _on_mouse(self, event):
         """Dragging with the left button turns the view around the table, always with the vertical up.
@@ -1131,14 +1157,16 @@ class Frontend:
                                  poster["width"], poster["height"], poster_uv)
             scene.add_geometry("poster", quad, texture_material(textures["poster"]))
 
+        tilt = table_tilt(self.config)
         scene.add_geometry("table", cuboid_mesh((table["length"], table["width"], thickness),
-                                                make_transform(0, 0, -thickness / 2 - 0.001), [0.78, 0.82, 0.8]), self.material)
+                                                tilt @ make_transform(0, 0, -thickness / 2 - 0.001), [0.78, 0.82, 0.8]), self.material)
         scene.add_geometry("table_top", textured_quad((-table["length"] / 2, -table["width"] / 2, 0.0), (1, 0, 0), (0, 1, 0),
-                                                      table["length"], table["width"], table_uv), texture_material(textures["table"]))
-        leg = table["height"] - thickness
+                                                      table["length"], table["width"], table_uv).transform(tilt),
+                           texture_material(textures["table"]))
+        leg = leg_length(table)
         for i, (sx, sy) in enumerate(((-1, -1), (-1, 1), (1, -1), (1, 1))):
             T = make_transform(sx * (table["length"] / 2 - 0.06), sy * (table["width"] / 2 - 0.06), -thickness - leg / 2)
-            scene.add_geometry(f"leg_{i}", cuboid_mesh((0.05, 0.05, leg), T, [0.25, 0.22, 0.2]), self.material)
+            scene.add_geometry(f"leg_{i}", cuboid_mesh((0.05, 0.05, leg), tilt @ T, [0.25, 0.22, 0.2]), self.material)
         for i, (color, wall, mesh) in enumerate(room_scene.furniture):
             scene.add_geometry(f"furniture_{i}", flat_shaded(mesh, color), self.material)
             if wall:
@@ -1150,7 +1178,8 @@ class Frontend:
             if scene.has_geometry(f"box_{i}"):
                 scene.remove_geometry(f"box_{i}")
         for i, b in enumerate(self.config["boxes"]):
-            scene.add_geometry(f"box_{i}", cuboid_mesh((b["length"], b["width"], b["height"]), box_transform(b), b["color"]),
+            scene.add_geometry(f"box_{i}", cuboid_mesh((b["length"], b["width"], b["height"]),
+                                                       table_tilt(self.config) @ box_transform(b), b["color"]),
                                self.material)
         if self.show_cloud.checked:
             self._show_image()
