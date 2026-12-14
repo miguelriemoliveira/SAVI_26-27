@@ -39,7 +39,7 @@ Guarde o código que escrever hoje num repositório: vai precisar dele na próxi
 
    Não precisa de GPU: cada treino desta aula demora entre alguns segundos e poucos minutos, conforme o portátil. Se tiver uma placa NVIDIA, escolha em [pytorch.org](https://pytorch.org/get-started/locally/) o comando de instalação para o seu computador.
 
-2. Descarregue o ficheiro `animals.zip` (39 MB), a partir da ligação indicada pelo professor, e descomprima-o para `~/datasets`. No fim, tem de existir a pasta `~/datasets/animals/horse`. As fotografias são para uso nesta disciplina: não as publique, nem as ponha no seu repositório.
+2. Descomprima o ficheiro [animals.zip](animals.zip) (39 MB), que está nesta pasta do repositório, para `~/datasets`. No fim, tem de existir a pasta `~/datasets/animals/horse`. As fotografias são para uso nesta disciplina: não as publique, nem as ponha no seu repositório.
 
 3. Confirme que está tudo a funcionar:
 
