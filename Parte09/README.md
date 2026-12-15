@@ -218,6 +218,10 @@ A primeira melhoria é uma rede mais adequada a imagens. O resto do programa fic
 
 Ao pôr a imagem em linha, a `ModelFullyConnected` perde a noção de que píxeis são vizinhos. Se o cavalo aparecer uns píxeis mais ao lado, é para ela uma imagem completamente diferente. As redes convolucionais (CNN) resolvem isto: em vez de ligar tudo a tudo, aplicam filtros pequenos a toda a imagem, como os da Parte 02. A diferença é que os valores dos filtros são **aprendidos**.
 
+![alt text](docs/typical_cnn.png)
+
+Figura: [Aphex34](https://commons.wikimedia.org/wiki/File:Typical_cnn.png), CC BY-SA 4.0. Ao longo da rede, a imagem fica mais pequena, mas com mais canais (_feature maps_). No fim, uma rede _fully connected_ dá a resposta.
+
 **a)** Implemente a classe `ModelConvNet`. Cada bloco tem uma convolução com filtros 3x3 (`padding=1`, para manter o tamanho), uma ReLU e um `nn.MaxPool2d(2)`, que reduz a imagem para metade:
 
 | Camada | Tamanho da saída |
@@ -229,6 +233,8 @@ Ao pôr a imagem em linha, a `ModelFullyConnected` perde a noção de que píxei
 | Posta em linha | N x 8192 |
 | `nn.Linear(8192, 128)`, ReLU, `nn.Dropout(0.5)` | N x 128 |
 | `nn.Linear(128, 5)` | N x 5 |
+
+![alt text](docs/model_conv_net.png)
 
 O _dropout_ desliga ao acaso metade dos neurónios em cada passo do treino. Obriga a rede a não depender de poucos neurónios e reduz o _overfitting_.
 
