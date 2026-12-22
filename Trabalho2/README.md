@@ -72,7 +72,7 @@ savi_products/
 
 A pasta está em `Trabalho2/savi_products`, no repositório da disciplina. O simulador encontra-a sozinho.
 
-Atenção à diferença entre **categoria** e **produto**. A categoria é, por exemplo, `suitcase`. O produto é um artigo concreto, por exemplo um certo modelo de mala. O mesmo artigo pode aparecer em várias fotografias, por exemplo em duas cores, e todas têm o mesmo número na coluna `product` (ver Parte 1).
+O mesmo artigo pode aparecer em mais do que uma fotografia, por exemplo em duas cores. Essas fotografias têm o mesmo número na coluna `product`.
 
 ### Simulador
 
@@ -179,14 +179,13 @@ O treino é feito por um programa à parte, `train.py`, que grava o modelo.
 
 1. Escreva a classe `Dataset` que lê as fotografias e os _labels_ (Parte 09);
 2. Mostre um mosaico com exemplos de cada categoria e a distribuição do número de fotografias por categoria;
-3. Divida os dados em treino, validação e teste. **Todas as categorias têm de estar nos três conjuntos**: para reconhecer malas, a rede tem de ver malas no treino. Mas as fotografias de um mesmo artigo ficam todas no mesmo conjunto. Por exemplo, se um modelo de mala tem uma fotografia em azul e outra em vermelho, as duas vão para o treino, ou as duas para o teste. Caso contrário, a rede pode acertar no teste por já ter visto aquele artigo, e não por saber o que é uma mala. Para isso, faça a divisão pelo número na coluna `product`, dentro de cada categoria;
+3. Divida os dados em treino, validação e teste. Todas as categorias têm de estar nos três conjuntos, mas **a mesma fotografia não pode estar em dois conjuntos**. Duas fotografias diferentes do mesmo artigo podem;
 4. Grave a divisão num ficheiro, para que todas as experiências usem exatamente os mesmos conjuntos.
 
 Os três conjuntos têm papéis diferentes. O de treino ajusta os pesos da rede. O de validação serve para escolher entre alternativas (arquitetura, _learning rate_, número de épocas, limiares). O de teste só se usa no fim, para dar o resultado que vai para o relatório.
 
 **A analisar:**
 
-- O que acontece à _accuracy_ de teste se dividir ao acaso por fotografia, sem olhar para a coluna `product`? Esse valor é de confiança?
 - Porque não se deve escolher o melhor modelo com o conjunto de teste?
 
 ## Parte 2: Classificador
