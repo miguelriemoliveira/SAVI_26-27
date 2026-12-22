@@ -139,7 +139,7 @@ O programa principal recebe a pasta da cena e o modelo treinado, e escreve um fi
 ./main.py --scene scene_folder --model model.pt --poses scene_folder/poses.json
 ```
 
-Com `--poses` indica-se o ficheiro de poses a usar: o `poses.json` fornecido ou, na Parte 6, uma versão sua com erros acrescentados.
+Com `--poses` indica-se o ficheiro de poses a usar: o `poses.json` fornecido ou outro no mesmo formato, por exemplo o resultado do seu trabalho 1 (ver "Extras").
 
 O resultado tem o formato do trabalho 1, com mais três campos por caixa:
 
@@ -276,16 +276,6 @@ As caixas desconhecidas do dia da apresentação têm produtos de categorias que
 - A que corresponde uma confiança de 0,9? Das respostas com essa confiança, quantas estão certas?
 - O que é pior numa aplicação industrial: dizer `unknown` a mais, ou dar uma resposta errada? O seu limiar reflete essa escolha?
 
-## Parte 6: Sensibilidade aos erros de pose
-
-Até aqui usou poses corretas. Num sistema real, as poses são estimadas e têm erros. Esta parte mede quanto erro o reconhecimento aguenta.
-
-1. Parta do `poses.json` e acrescente-lhe erros cada vez maiores, na posição (por exemplo, de 0 a 30 mm), na rotação (por exemplo, de 0 a 10°) e nas dimensões;
-2. Desenhe o gráfico da _accuracy_ por caixa em função de cada tipo de erro;
-3. Marque nesses gráficos os erros típicos que cada elemento do grupo obteve no seu trabalho 1. Bastam os valores do relatório, não é preciso correr o código.
-
-**A analisar:** que precisão geométrica é realmente necessária para reconhecer o conteúdo? Foi preciso chegar ao milímetro? E para que outra aplicação seria?
-
 ## Níveis de dificuldade
 
 Para cada nível, crie várias cenas e apresente a _accuracy_ por caixa. Nestas cenas use caixas com todas as dimensões acima de 10 cm, para que as fotografias tenham píxeis suficientes.
@@ -300,6 +290,7 @@ Para cada nível, crie várias cenas e apresente a _accuracy_ por caixa. Nestas 
 ## Extras
 
 - **Sistema completo:** troque o `poses.json` pelo resultado do trabalho 1 de um dos elementos do grupo, ou junte o melhor dos dois, e compare a _accuracy_ com a que obteve com as poses fornecidas;
+- **Sensibilidade aos erros de pose:** acrescente ao `poses.json` erros cada vez maiores, na posição (por exemplo, de 0 a 30 mm) e na rotação (por exemplo, de 0 a 10°), e desenhe o gráfico da _accuracy_ por caixa em função do erro. Que precisão geométrica é realmente necessária para reconhecer o conteúdo?
 - **Dados reais:** imprima fotografias, cole-as em caixas, adquira uma cena com uma câmara RGB-D e corra o sistema. Que modelo da Parte 4 funciona melhor?
 - **Detetor de objetos:** treine uma rede que encontre e classifique as fotografias diretamente na imagem, sem usar a geometria. Compare com o seu sistema: precisão, tempo e quantidade de dados de treino;
 - **Classificar sem treinar:** use um modelo que relaciona imagens com texto, como o CLIP, e compare com os seus classificadores;
@@ -339,9 +330,8 @@ Entregue um ficheiro `uso_de_ia.md`, com uma página no máximo, que responda a 
 | Parte 1: dados | 5% |
 | Parte 2: classificador | 15% |
 | Parte 3: recorte das faces | 10% |
-| Parte 4: das fotografias para a cena | 10% |
+| Parte 4: das fotografias para a cena | 15% |
 | Parte 5: uma resposta por caixa | 10% |
-| Parte 6: sensibilidade aos erros de pose | 5% |
 | Desempenho nas cenas do dia da apresentação | 10% |
 | Defesa oral | 15% |
 | Repositório GitHub: código e README | 5% |
@@ -370,7 +360,7 @@ As Partes 2 e 3 são independentes, por isso num grupo de dois podem avançar em
 2. Parte 3, com uma única caixa, uma câmara e sem ruído;
 3. Juntar as duas num `main.py` que já escreve o `result.json`. **A partir daqui tem um sistema completo para melhorar;**
 4. Partes 4 e 5, onde está a maior parte do ganho;
-5. Parte 6 e extras.
+5. Extras.
 
 Algumas dicas:
 
