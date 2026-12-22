@@ -75,6 +75,8 @@ def main():
 
     trainer.train()
 
+    plt.pause(0)
+
 
 
 # Call the main function if this code is called as a script
