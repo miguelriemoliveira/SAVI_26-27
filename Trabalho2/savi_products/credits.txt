@@ -1,0 +1,5 @@
+Photos from the Amazon Berkeley Objects (ABO) dataset, https://amazon-berkeley-objects.s3.amazonaws.com/index.html
+License: Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
+Credit for the data, including all images and 3D models: Amazon.com. Dataset: Collins et al., "ABO: Dataset and
+Benchmarks for Real-World 3D Object Understanding", CVPR 2022.
+Changes: selection of categories and products, new file names. photos.csv gives the original identifier of each photo.

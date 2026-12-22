@@ -1,0 +1,37 @@
+{
+  "base": "base.json",
+  "name": "level_1",
+  "seed": 1,
+  "boxes": [
+    {
+      "x": -0.143,
+      "y": -0.044,
+      "z": 0.0,
+      "yaw_deg": 13.954,
+      "length": 0.264,
+      "width": 0.146,
+      "height": 0.157,
+      "color": [
+        0.55,
+        0.58,
+        0.55
+      ],
+      "content": "handbag"
+    },
+    {
+      "x": -0.203,
+      "y": 0.151,
+      "z": 0.0,
+      "yaw_deg": 24.706,
+      "length": 0.155,
+      "width": 0.132,
+      "height": 0.154,
+      "color": [
+        0.62,
+        0.45,
+        0.3
+      ],
+      "content": "shoes"
+    }
+  ]
+}

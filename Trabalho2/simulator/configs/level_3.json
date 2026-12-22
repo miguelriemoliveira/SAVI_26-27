@@ -1,0 +1,85 @@
+{
+  "base": "base.json",
+  "name": "level_3",
+  "seed": 3,
+  "boxes": [
+    {
+      "x": 0.082,
+      "y": -0.101,
+      "z": 0.0,
+      "yaw_deg": -35.298,
+      "length": 0.169,
+      "width": 0.162,
+      "height": 0.141,
+      "color": [
+        0.35,
+        0.45,
+        0.58
+      ],
+      "content": "backpack"
+    },
+    {
+      "x": -0.005,
+      "y": 0.019,
+      "z": 0.0,
+      "yaw_deg": -35.298,
+      "length": 0.112,
+      "width": 0.168,
+      "height": 0.199,
+      "color": [
+        0.55,
+        0.58,
+        0.55
+      ],
+      "content": "handbag"
+    },
+    {
+      "x": 0.194,
+      "y": -0.004,
+      "z": 0.0,
+      "yaw_deg": -35.298,
+      "length": 0.18,
+      "width": 0.126,
+      "height": 0.123,
+      "color": [
+        0.7,
+        0.53,
+        0.36
+      ],
+      "content": "sofa"
+    },
+    {
+      "x": -0.139,
+      "y": 0.151,
+      "z": 0.0,
+      "yaw_deg": -35.298,
+      "length": 0.259,
+      "width": 0.119,
+      "height": 0.163,
+      "color": [
+        0.7,
+        0.53,
+        0.36
+      ],
+      "content": "backpack"
+    },
+    {
+      "x": -0.315,
+      "y": 0.274,
+      "z": 0.0,
+      "yaw_deg": -35.298,
+      "length": 0.17,
+      "width": 0.134,
+      "height": 0.163,
+      "color": [
+        0.62,
+        0.45,
+        0.3
+      ],
+      "content": "shoes"
+    }
+  ],
+  "noise": {
+    "exposure_changes": true
+  }
+}

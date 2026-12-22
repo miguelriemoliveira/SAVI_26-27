@@ -1,0 +1,52 @@
+{
+  "base": "base.json",
+  "name": "level_2",
+  "seed": 2,
+  "boxes": [
+    {
+      "x": 0.082,
+      "y": 0.121,
+      "z": 0.0,
+      "yaw_deg": -160.796,
+      "length": 0.194,
+      "width": 0.131,
+      "height": 0.119,
+      "color": [
+        0.35,
+        0.45,
+        0.58
+      ],
+      "content": "shoes"
+    },
+    {
+      "x": 0.276,
+      "y": 0.145,
+      "z": 0.0,
+      "yaw_deg": -160.796,
+      "length": 0.189,
+      "width": 0.169,
+      "height": 0.199,
+      "color": [
+        0.62,
+        0.45,
+        0.3
+      ],
+      "content": "suitcase"
+    },
+    {
+      "x": -0.127,
+      "y": 0.087,
+      "z": 0.0,
+      "yaw_deg": -160.796,
+      "length": 0.225,
+      "width": 0.154,
+      "height": 0.168,
+      "color": [
+        0.62,
+        0.45,
+        0.3
+      ],
+      "content": "handbag"
+    }
+  ]
+}

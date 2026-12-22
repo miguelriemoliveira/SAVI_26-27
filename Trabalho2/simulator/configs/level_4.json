@@ -1,0 +1,70 @@
+{
+  "base": "base.json",
+  "name": "level_4",
+  "seed": 4,
+  "boxes": [
+    {
+      "x": -0.174,
+      "y": -0.006,
+      "z": 0.0,
+      "yaw_deg": -47.259,
+      "length": 0.181,
+      "width": 0.185,
+      "height": 0.189,
+      "color": [
+        0.7,
+        0.53,
+        0.36
+      ],
+      "content": "shoes"
+    },
+    {
+      "x": -0.202,
+      "y": 0.005,
+      "z": 0.189,
+      "yaw_deg": 147.2,
+      "length": 0.128,
+      "width": 0.164,
+      "height": 0.115,
+      "color": [
+        0.7,
+        0.53,
+        0.36
+      ],
+      "content": "unknown"
+    },
+    {
+      "x": -0.043,
+      "y": 0.111,
+      "z": 0.0,
+      "yaw_deg": -47.259,
+      "length": 0.169,
+      "width": 0.165,
+      "height": 0.148,
+      "color": [
+        0.62,
+        0.45,
+        0.3
+      ],
+      "content": "handbag"
+    },
+    {
+      "x": -0.032,
+      "y": 0.133,
+      "z": 0.148,
+      "yaw_deg": -127.222,
+      "length": 0.162,
+      "width": 0.118,
+      "height": 0.192,
+      "color": [
+        0.55,
+        0.58,
+        0.55
+      ],
+      "content": "handbag"
+    }
+  ],
+  "noise": {
+    "exposure_changes": true
+  }
+}

@@ -16,9 +16,9 @@ Nesta aula aprende a construir um classificador, com um problema diferente: reco
 | Aula | O que se faz |
 |---|---|
 | Parte 09 (esta) | Ler os dados, definir uma rede, treiná-la, avaliá-la e trocá-la por uma melhor |
-| Parte 10 | Continuar a melhorar a rede e começar o trabalho 2 |
+| Trabalho 2 | Usar uma rede como esta para reconhecer o que está dentro das caixas |
 
-Guarde o código que escrever hoje num repositório: vai precisar dele na próxima aula.
+Guarde o código que escrever hoje num repositório: vai precisar dele no trabalho 2.
 
 ## Como se organiza um programa em PyTorch
 
@@ -275,14 +275,12 @@ Esta é a diferença entre o que fez hoje e o trabalho 2. Uma rede igual à do E
 
 Fotografias de produtos: [Amazon Berkeley Objects](https://amazon-berkeley-objects.s3.amazonaws.com/index.html), CC BY 4.0. Por cima de cada imagem está o _label_ verdadeiro e, por baixo dele, a resposta da rede. O que mudou entre as fotografias e as caixas? Escreva uma lista de todas as diferenças que consegue ver e, para cada uma, pense como poderia mudar as fotografias **de treino** para que a rede aprendesse a lidar com ela.
 
-**Traga esta lista para a próxima aula.**
+**Guarde esta lista: vai precisar dela na Parte 4 do trabalho 2.**
 
 # Para casa
 
-Antes da próxima aula:
-
-1. Acabe os exercícios. A Parte 10 parte deste código, e tenta melhorar o seu resultado;
-2. Leia o enunciado do trabalho 2 e experimente o simulador novo, assim que forem publicados;
+1. Acabe os exercícios. O trabalho 2 parte deste código;
+2. Leia o [enunciado do trabalho 2](../Trabalho2/README.md) e experimente o simulador novo;
 3. Opcional: registe os treinos na plataforma [Weights & Biases](https://docs.wandb.ai/quickstart/), muito usada para comparar experiências.
 
 # O que aprendemos nesta aula
