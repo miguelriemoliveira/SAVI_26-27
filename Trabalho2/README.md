@@ -10,10 +10,10 @@ Miguel Riem Oliveira <mriem@ua.pt>
 ## Informações gerais
 
 - O trabalho é feito por grupos de um ou dois alunos, à escolha dos alunos. **Não se podem repetir os grupos do trabalho 1**: dois alunos que fizeram juntos o trabalho 1 não podem fazer juntos o trabalho 2;
-- Este trabalho **não depende do código do trabalho 1**: as poses e as dimensões das caixas são fornecidas em todas as cenas;
+- Este trabalho **não depende do código do trabalho 1**: as poses e as dimensões das caixas são fornecidas em todas as cenas. Ainda assim, se conseguir integrar o que fez no trabalho 1, é uma boa ideia fazê-lo: o sistema passa a estimar as poses e a reconhecer o conteúdo, de início a fim (ver "Extras");
 - Cada grupo cria um repositório no GitHub chamado `savi-2026-2027-trabalho2-grupoX`, em que X é o número do grupo. Se o repositório for privado, convide o professor (`miguelriemoliveira`) como colaborador;
 - A entrega e a apresentação são no dia marcado para o exame da época normal ou, em alternativa, no dia marcado para o exame da época de recurso. **O trabalho só pode ser apresentado numa das duas épocas**: não é possível apresentá-lo na época normal e voltar a apresentá-lo na de recurso para melhorar a nota;
-- O trabalho vale 70% da nota da avaliação discreta;
+- O trabalho vale 50% da nota da avaliação discreta;
 - O que o repositório deve conter no final está descrito em "Entrega".
 
 ## Introdução
@@ -72,7 +72,7 @@ savi_products/
 
 A pasta está em `Trabalho2/savi_products`, no repositório da disciplina. O simulador encontra-a sozinho.
 
-O mesmo produto pode aparecer em mais do que uma fotografia, por exemplo em duas cores. É para isso que serve a coluna com o número do produto, `product` (ver Parte 1).
+Atenção à diferença entre **categoria** e **produto**. A categoria é, por exemplo, `suitcase`. O produto é um artigo concreto, por exemplo um certo modelo de mala. O mesmo artigo pode aparecer em várias fotografias, por exemplo em duas cores, e todas têm o mesmo número na coluna `product` (ver Parte 1).
 
 ### Simulador
 
@@ -179,14 +179,14 @@ O treino é feito por um programa à parte, `train.py`, que grava o modelo.
 
 1. Escreva a classe `Dataset` que lê as fotografias e os _labels_ (Parte 09);
 2. Mostre um mosaico com exemplos de cada categoria e a distribuição do número de fotografias por categoria;
-3. Divida os dados em treino, validação e teste. **O mesmo produto não pode estar em dois conjuntos**: faça a divisão pelo número do produto, não pela fotografia. Este cuidado não foi preciso na Parte 09, porque cada fotografia era de um animal diferente. Aqui, o mesmo produto aparece em várias fotografias;
+3. Divida os dados em treino, validação e teste. **Todas as categorias têm de estar nos três conjuntos**: para reconhecer malas, a rede tem de ver malas no treino. Mas as fotografias de um mesmo artigo ficam todas no mesmo conjunto. Por exemplo, se um modelo de mala tem uma fotografia em azul e outra em vermelho, as duas vão para o treino, ou as duas para o teste. Caso contrário, a rede pode acertar no teste por já ter visto aquele artigo, e não por saber o que é uma mala. Para isso, faça a divisão pelo número na coluna `product`, dentro de cada categoria;
 4. Grave a divisão num ficheiro, para que todas as experiências usem exatamente os mesmos conjuntos.
 
 Os três conjuntos têm papéis diferentes. O de treino ajusta os pesos da rede. O de validação serve para escolher entre alternativas (arquitetura, _learning rate_, número de épocas, limiares). O de teste só se usa no fim, para dar o resultado que vai para o relatório.
 
 **A analisar:**
 
-- O que acontece à _accuracy_ de teste se dividir ao acaso por fotografia, sem olhar para o produto? Esse valor é de confiança?
+- O que acontece à _accuracy_ de teste se dividir ao acaso por fotografia, sem olhar para a coluna `product`? Esse valor é de confiança?
 - Porque não se deve escolher o melhor modelo com o conjunto de teste?
 
 ## Parte 2: Classificador
